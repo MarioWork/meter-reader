@@ -5,6 +5,8 @@ user, one meter, one provider, on your home server.
 
 A reading is sent exactly as read: every digit, leading zeros kept, red digits included.
 
+**[Try the live demo](https://mariowork.github.io/meter-reader/)** (sample data, nothing is sent)
+
 ![The history: every reading with its date, status and cost](./docs/screenshots/home.webp)
 
 | Add one on the phone | Check the email before it goes |
