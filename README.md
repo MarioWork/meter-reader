@@ -5,6 +5,18 @@ user, one meter, one provider, on your home server.
 
 A reading is sent exactly as read: every digit, leading zeros kept, red digits included.
 
+![The history: every reading with its date, status and cost](./docs/screenshots/home.webp)
+
+| Add one on the phone | Check the email before it goes |
+| --- | --- |
+| <img src="./docs/screenshots/phone-new.webp" alt="New reading on a phone: take a photo, choose one or type the digits" width="260" /> | <img src="./docs/screenshots/send.webp" alt="The email preview, with its subject, message and photo" width="560" /> |
+
+| One reading | What it costs |
+| --- | --- |
+| ![A reading's page: photo, digits, use since the last one and email status](./docs/screenshots/reading.webp) | ![The costs page: the total and a bar for each month](./docs/screenshots/costs.webp) |
+
+The screenshots show the app's mock data.
+
 ## Contents
 
 **Set it up**, in this order:
