@@ -414,6 +414,7 @@ describe('deleting a reading', () => {
   });
 });
 
+// Closing a preview navigates back to the list, which reloads first, so the tests wait for the dialog to go.
 describe('sending a reading', () => {
   const SEND_NEWEST = `Send the reading of ${NEWEST_DATE}`;
   const SEND_DIALOG = 'Send this reading?';
@@ -629,7 +630,7 @@ describe('sending a reading', () => {
 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 
-    expect(screen.queryByRole('dialog', { name: SEND_DIALOG })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: SEND_DIALOG })).not.toBeInTheDocument());
     expect(received).toEqual([]);
     expect(lastReadingCard()).toHaveTextContent('Not sent');
   });
@@ -639,7 +640,7 @@ describe('sending a reading', () => {
 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 
-    expect(screen.getByRole('link', { name: SEND_NEWEST })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('link', { name: SEND_NEWEST })).toHaveFocus());
   });
 
   // jsdom answers "no" to every media query, so the tests above get the phone's bottom sheet. A wide screen gets a
@@ -653,7 +654,7 @@ describe('sending a reading', () => {
     expect(within(dialog).getByRole('switch', { name: 'Attach photo' })).toBeChecked();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 
-    expect(screen.queryByRole('dialog', { name: SEND_DIALOG })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: SEND_DIALOG })).not.toBeInTheDocument());
     expect(received).toEqual([]);
   });
 
@@ -837,7 +838,7 @@ describe("a reading's cost", () => {
     await userEvent.type(costField(dialog), '42,10');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 
-    expect(screen.queryByRole('dialog', { name: ADD_COST })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: ADD_COST })).not.toBeInTheDocument());
     expect(received).toEqual([]);
     await waitFor(() =>
       expect(screen.getByRole('button', { name: `More actions for the reading of ${NEWEST_DATE}` })).toHaveFocus(),
