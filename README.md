@@ -72,3 +72,7 @@ The templates start as `Leitura {date}` and `Leitura - {reading} - {date} - {cli
 | `{client}` | The client number saved in Settings (empty until one is) |
 
 Nothing else in braces is taken: a typo is refused when you save.
+
+## License
+
+[MIT](LICENSE)
